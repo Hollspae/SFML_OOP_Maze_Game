@@ -19,7 +19,7 @@ vector<string> Game::levelMap{
 		"WWWWWWWWWWWW WWWWWWW",
 		"WWWWWWWWWWWWSWWWWWWW",
 		"WWWWWWWWWWWW WWWWWWW",
-		"WWWWWWWWWWWW WWWWWWW",
+		"WWWWWWWWWWWWEWWWWWWW",
 		"WW T     P        WW",
 		"WWWWWWW   d   C WWWW",
 		"WWWWWWWWWWWWWWWWWWWW",
@@ -32,6 +32,7 @@ int Game::doors = 0;
 int Game::coins = 0;
 int Game::diamond = 0;
 int Game::time = 0;
+int Game::timeFag = 0;
 int Game::bonusThief = 0;
 sf::RenderWindow Game::window;
 Dashboard Game::dashboard;

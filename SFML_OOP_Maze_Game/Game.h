@@ -25,6 +25,7 @@ public:
 	static int coins;
 	static int diamond;
 	static int time;
+	static int timeFag;
 	static int bullets;
 	static int bonusThief;
 	// ----------------------------

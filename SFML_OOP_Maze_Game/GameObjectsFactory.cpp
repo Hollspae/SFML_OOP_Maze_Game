@@ -20,6 +20,8 @@ GameObject* GameObjectsFactory::CreateObjectInstance(char objectType)
         return new Time();
     case 'S':
         return new BonusThief();
+    case 'E':
+        return new TimeFag();
     case ' ': 
         return nullptr;
     default:

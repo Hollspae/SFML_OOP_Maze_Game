@@ -35,6 +35,7 @@ GameObjectBase::~GameObjectBase()
     else if (GetName() == "Diamond") Game::diamond--;
     else if (GetName() == "Time") Game::time--;
     else if (GetName() == "BonusThief") Game::bonusThief--;
+    else if (GetName() == "TimeFag") Game::timeFag--;
 }
 
 Player::Player()
@@ -47,7 +48,7 @@ Player::Player()
 GameObjectCommand Player::Act(int x, int y, sf::Event event)
 {
     auto canMove = [](GameObject* obj) {
-        return (obj == nullptr) || (obj->GetName() == "Coin") || (obj->GetName() == "Door" || (obj->GetName() == "Diamond") || (obj->GetName() == "Time") || (obj->GetName() == "BonusThief"));
+        return (obj == nullptr) || (obj->GetName() == "Coin") || (obj->GetName() == "Door" || (obj->GetName() == "Diamond") || (obj->GetName() == "Time") || (obj->GetName() == "BonusThief") || (obj->GetName() == "TimeFag"));
     };
 
     if (event.type == sf::Event::KeyPressed)
@@ -205,6 +206,24 @@ bool BonusThief::DeadInConflict(GameObject* conflictedObject)
         if (Game::score < 0) {
             Game::score = 0;
         }
+        return true;
+    }
+    return false;
+}
+TimeFag::TimeFag() {
+    name = "TimeFag";
+    LoadTexture("assets\\bitmaps\\TimeFag.png");
+    Game::timeFag++;
+}
+GameObjectCommand TimeFag::Act(int x, int y, sf::Event event)
+{
+    return GameObjectCommand{ 0, 0, this };
+}
+bool TimeFag::DeadInConflict(GameObject* conflictedObject)
+{
+    if (conflictedObject->GetName() == "Player") {
+        Game::timeLeft -= 7000;
+       
         return true;
     }
     return false;
