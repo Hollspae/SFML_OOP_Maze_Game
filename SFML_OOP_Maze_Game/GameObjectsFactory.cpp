@@ -18,6 +18,8 @@ GameObject* GameObjectsFactory::CreateObjectInstance(char objectType)
         return new Diamond();
     case 'T':
         return new Time();
+    case 'S':
+        return new BonusThief();
     case ' ': 
         return nullptr;
     default:

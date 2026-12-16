@@ -17,7 +17,7 @@ vector<string> Game::levelMap{
 		"WWWWWWWWWWWW WWWWWWW",
 		"WWWW    C    WWWWWWW",
 		"WWWWWWWWWWWW WWWWWWW",
-		"WWWWWWWWWWWW WWWWWWW",
+		"WWWWWWWWWWWWSWWWWWWW",
 		"WWWWWWWWWWWW WWWWWWW",
 		"WWWWWWWWWWWW WWWWWWW",
 		"WW T     P        WW",
@@ -32,6 +32,7 @@ int Game::doors = 0;
 int Game::coins = 0;
 int Game::diamond = 0;
 int Game::time = 0;
+int Game::bonusThief = 0;
 sf::RenderWindow Game::window;
 Dashboard Game::dashboard;
 Maze Game::maze;
@@ -123,3 +124,4 @@ void Game::TimerTick()
 	if (timerTickCounter == 3) timerTickCounter = 0;
 	PaintScene();
 }
+

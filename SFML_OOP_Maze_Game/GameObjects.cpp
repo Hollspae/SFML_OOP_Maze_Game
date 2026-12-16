@@ -34,6 +34,7 @@ GameObjectBase::~GameObjectBase()
     else if (GetName() == "Coin") Game::coins--;
     else if (GetName() == "Diamond") Game::diamond--;
     else if (GetName() == "Time") Game::time--;
+    else if (GetName() == "BonusThief") Game::bonusThief--;
 }
 
 Player::Player()
@@ -46,7 +47,7 @@ Player::Player()
 GameObjectCommand Player::Act(int x, int y, sf::Event event)
 {
     auto canMove = [](GameObject* obj) {
-        return (obj == nullptr) || (obj->GetName() == "Coin") || (obj->GetName() == "Door" || (obj->GetName() == "Diamond") || (obj->GetName() == "Time"));
+        return (obj == nullptr) || (obj->GetName() == "Coin") || (obj->GetName() == "Door" || (obj->GetName() == "Diamond") || (obj->GetName() == "Time") || (obj->GetName() == "BonusThief"));
     };
 
     if (event.type == sf::Event::KeyPressed)
@@ -181,7 +182,29 @@ GameObjectCommand Time::Act(int x, int y, sf::Event event)
 bool Time::DeadInConflict(GameObject* conflictedObject)
 {
     if (conflictedObject->GetName() == "Player") {
-        Game::timeLeft += 10000; 
+        Game::timeLeft += 10000;
+        return true;
+    }
+    return false;
+}
+
+BonusThief::BonusThief()
+{
+    name = "Time";
+    LoadTexture("assets\\bitmaps\\BonusThief.png");
+    Game::time++;
+}
+GameObjectCommand BonusThief::Act(int x, int y, sf::Event event)
+{
+    return GameObjectCommand{ 0, 0, this };
+}
+bool BonusThief::DeadInConflict(GameObject* conflictedObject)
+{
+    if (conflictedObject->GetName() == "Player") {
+        Game::score -= 200;
+        if (Game::score < 0) {
+            Game::score = 0;
+        }
         return true;
     }
     return false;

@@ -26,6 +26,7 @@ public:
 	static int diamond;
 	static int time;
 	static int bullets;
+	static int bonusThief;
 	// ----------------------------
 	static Maze maze; // лабиритн
 	static int score; // счет
@@ -36,5 +37,6 @@ public:
 	static void StartGame(); // запускает игру
 	static void PaintScene(); // отрисовывает в окне сцену игры
 	static void TimerTick(); // инициирует процесс анимации в процессе перехода из клетки в клетку объектов
+	
 };
 

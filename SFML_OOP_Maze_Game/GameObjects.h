@@ -71,4 +71,11 @@ public:
 	friend class GameObjectsFactory;
 };
 
-
+class BonusThief : public GameObjectBase
+{
+	BonusThief();
+public:
+	GameObjectCommand Act(int x, int y, sf::Event event) override;
+	bool DeadInConflict(GameObject* conflictedObject) override;
+	friend class GameObjectsFactory;
+};
