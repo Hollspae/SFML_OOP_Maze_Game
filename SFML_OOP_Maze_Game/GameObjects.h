@@ -62,3 +62,13 @@ public:
 	friend class GameObjectsFactory;
 };
 
+class Time : public GameObjectBase
+{
+	Time();
+public:
+	GameObjectCommand Act(int x, int y, sf::Event event) override;
+	bool DeadInConflict(GameObject* conflictedObject) override;
+	friend class GameObjectsFactory;
+};
+
+

@@ -23,7 +23,7 @@ int Maze::GetHeight()
 void Maze::CreateMap(vector<string>& map)
 {
 	ClearMap();
-	for (int i = 0; i <map.size(); i++)
+	for (int i = 0; i < map.size(); i++)
 	{
 		vector<GameObject*> row;
 		for (int j = 0; j < map[i].length(); j++)

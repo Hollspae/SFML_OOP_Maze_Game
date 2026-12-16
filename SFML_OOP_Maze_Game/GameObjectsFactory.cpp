@@ -16,6 +16,8 @@ GameObject* GameObjectsFactory::CreateObjectInstance(char objectType)
         return new Door();
     case 'd':
         return new Diamond();
+    case 'T':
+        return new Time();
     case ' ': 
         return nullptr;
     default:

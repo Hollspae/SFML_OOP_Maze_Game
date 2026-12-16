@@ -24,6 +24,7 @@ public:
 	static int doors;
 	static int coins;
 	static int diamond;
+	static int time;
 	static int bullets;
 	// ----------------------------
 	static Maze maze; // лабиритн
