@@ -36,6 +36,7 @@ GameObjectBase::~GameObjectBase()
     else if (GetName() == "Time") Game::time--;
     else if (GetName() == "BonusThief") Game::bonusThief--;
     else if (GetName() == "TimeFag") Game::timeFag--;
+    else if (GetName() == "Monster") Game::monster--;
 }
 
 Player::Player()
@@ -48,7 +49,7 @@ Player::Player()
 GameObjectCommand Player::Act(int x, int y, sf::Event event)
 {
     auto canMove = [](GameObject* obj) {
-        return (obj == nullptr) || (obj->GetName() == "Coin") || (obj->GetName() == "Door" || (obj->GetName() == "Diamond") || (obj->GetName() == "Time") || (obj->GetName() == "BonusThief") || (obj->GetName() == "TimeFag"));
+        return (obj == nullptr) || (obj->GetName() == "Coin") || (obj->GetName() == "Door" || (obj->GetName() == "Diamond") || (obj->GetName() == "Time") || (obj->GetName() == "BonusThief") || (obj->GetName() == "TimeFag") || (obj->GetName() == "Monster"));
     };
 
     if (event.type == sf::Event::KeyPressed)
@@ -86,6 +87,10 @@ GameObjectCommand Player::Act(int x, int y, sf::Event event)
 
 bool Player::DeadInConflict(GameObject* conflictedObject)
 {
+    if (conflictedObject->GetName() == "Monster") {
+        Game::isOver = true;
+        return true;
+    }
     return false;
 }
 
@@ -150,6 +155,7 @@ bool Coin::DeadInConflict(GameObject* conflictedObject)
     }
     return true;
 }
+
 Diamond::Diamond()
 {
     name = "Diamond";
@@ -210,6 +216,7 @@ bool BonusThief::DeadInConflict(GameObject* conflictedObject)
     }
     return false;
 }
+
 TimeFag::TimeFag() {
     name = "TimeFag";
     LoadTexture("assets\\bitmaps\\TimeFag.png");
@@ -224,6 +231,22 @@ bool TimeFag::DeadInConflict(GameObject* conflictedObject)
     if (conflictedObject->GetName() == "Player") {
         Game::timeLeft -= 7000;
        
+        return true;
+    }
+    return false;
+}
+
+Monster::Monster() {
+    name = "Monster";
+    LoadTexture("assets\\bitmaps\\monster.png");
+    Game::monster++;
+}
+GameObjectCommand Monster::Act(int x, int y, sf::Event event) {
+    return GameObjectCommand{ 0, 0, this };
+}
+bool Monster::DeadInConflict(GameObject* conflictedObject)
+{
+    if (conflictedObject->GetName() == "Player") {
         return true;
     }
     return false;

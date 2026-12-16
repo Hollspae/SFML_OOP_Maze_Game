@@ -79,9 +79,19 @@ public:
 	bool DeadInConflict(GameObject* conflictedObject) override;
 	friend class GameObjectsFactory;
 };
+
 class TimeFag : public GameObjectBase
 {
 	TimeFag();
+public:
+	GameObjectCommand Act(int x, int y, sf::Event event) override;
+	bool DeadInConflict(GameObject* conflictedObject) override;
+	friend class GameObjectsFactory;
+};
+
+class Monster : public GameObjectBase
+{
+	Monster();
 public:
 	GameObjectCommand Act(int x, int y, sf::Event event) override;
 	bool DeadInConflict(GameObject* conflictedObject) override;

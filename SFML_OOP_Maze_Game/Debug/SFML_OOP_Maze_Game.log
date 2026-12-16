@@ -1,3 +1,3 @@
 ﻿  GameObjects.cpp
-C:\Users\vilkovaka\Documents\GitHub\SFML_OOP_Maze_Game\SFML_OOP_Maze_Game\Game.h(42,2): warning C4091: static : пропускается слева от "Game", когда ни одна переменная не объявлена
+C:\Users\vilkovaka\Documents\GitHub\SFML_OOP_Maze_Game\SFML_OOP_Maze_Game\Game.h(43,2): warning C4091: static : пропускается слева от "Game", когда ни одна переменная не объявлена
   SFML_OOP_Maze_Game.vcxproj -> C:\Users\vilkovaka\Documents\GitHub\SFML_OOP_Maze_Game\Debug\SFML_OOP_Maze_Game.exe

@@ -22,6 +22,8 @@ GameObject* GameObjectsFactory::CreateObjectInstance(char objectType)
         return new BonusThief();
     case 'E':
         return new TimeFag();
+    case 'M':
+        return new Monster();
     case ' ': 
         return nullptr;
     default:

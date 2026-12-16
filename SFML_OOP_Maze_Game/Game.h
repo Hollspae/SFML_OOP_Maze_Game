@@ -21,6 +21,7 @@ public:
 	// -------------- вспомогательные поля для отладки, количество созданных объектов каждого типа
 	static int walls;
 	static int players;
+	static int monster;
 	static int doors;
 	static int coins;
 	static int diamond;
