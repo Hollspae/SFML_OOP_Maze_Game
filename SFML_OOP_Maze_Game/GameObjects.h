@@ -14,6 +14,7 @@ public:
 	string GetName() override;
 	void Draw(sf::Vector2f position) override;
 	int GetDrawingPriority() override;
+	int checkMonsterCollision(GameObject* conflictedObject) override;
 };
 
 class Player : public GameObjectBase
@@ -92,6 +93,15 @@ public:
 class Monster : public GameObjectBase
 {
 	Monster();
+public:
+	GameObjectCommand Act(int x, int y, sf::Event event) override;
+	bool DeadInConflict(GameObject* conflictedObject) override;
+	friend class GameObjectsFactory;
+};
+
+class Bomb : public GameObjectBase
+{
+	Bomb();
 public:
 	GameObjectCommand Act(int x, int y, sf::Event event) override;
 	bool DeadInConflict(GameObject* conflictedObject) override;

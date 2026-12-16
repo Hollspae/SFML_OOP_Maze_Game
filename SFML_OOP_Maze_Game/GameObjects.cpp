@@ -18,7 +18,12 @@ int GameObjectBase::GetDrawingPriority()
     return 1;
 }
 
-
+int GameObjectBase::checkMonsterCollision(GameObject* conflictedObject) {
+    if (conflictedObject->GetName() == "Monster")
+    {
+        return true;
+    }
+}
 void GameObjectBase::LoadTexture(string fileName)
 {
     texture.loadFromFile(fileName);
@@ -49,7 +54,7 @@ Player::Player()
 GameObjectCommand Player::Act(int x, int y, sf::Event event)
 {
     auto canMove = [](GameObject* obj) {
-        return (obj == nullptr) || (obj->GetName() == "Coin") || (obj->GetName() == "Door" || (obj->GetName() == "Diamond") || (obj->GetName() == "Time") || (obj->GetName() == "BonusThief") || (obj->GetName() == "TimeFag") || (obj->GetName() == "Monster"));
+        return (obj == nullptr) || (obj->GetName() == "Coin") || (obj->GetName() == "Door" || (obj->GetName() == "Diamond") || (obj->GetName() == "Time") || (obj->GetName() == "BonusThief") || (obj->GetName() == "TimeFag") || (obj->GetName() == "Monster") || (obj->GetName() == "Mina"));
     };
 
     if (event.type == sf::Event::KeyPressed)
@@ -87,7 +92,7 @@ GameObjectCommand Player::Act(int x, int y, sf::Event event)
 
 bool Player::DeadInConflict(GameObject* conflictedObject)
 {
-    if (conflictedObject->GetName() == "Monster") {
+    if (conflictedObject->GetName() == "Monster" || conflictedObject->GetName() == "Mina") {
         Game::isOver = true;
         return true;
     }
@@ -149,11 +154,13 @@ GameObjectCommand Coin::Act(int x, int y, sf::Event event)
 
 bool Coin::DeadInConflict(GameObject* conflictedObject)
 {
-    if (conflictedObject->GetName() == "Player")
+    if (conflictedObject->GetName() == "Player" )
     {
         Game::score += 100;
+        return true;
     }
-    return true;
+    checkMonsterCollision(conflictedObject);
+  
 }
 
 Diamond::Diamond()
@@ -173,6 +180,7 @@ bool Diamond::DeadInConflict(GameObject* conflictedObject)
         Game::score += 300; 
         return true; 
     }
+    checkMonsterCollision(conflictedObject);
     return false;
 }
 
@@ -192,6 +200,7 @@ bool Time::DeadInConflict(GameObject* conflictedObject)
         Game::timeLeft += 10000;
         return true;
     }
+    checkMonsterCollision(conflictedObject);
     return false;
 }
 
@@ -242,12 +251,24 @@ Monster::Monster() {
     Game::monster++;
 }
 GameObjectCommand Monster::Act(int x, int y, sf::Event event) {
+
+
+
     return GameObjectCommand{ 0, 0, this };
 }
 bool Monster::DeadInConflict(GameObject* conflictedObject)
 {
-    if (conflictedObject->GetName() == "Player") {
-        return true;
-    }
+    return false;
+}
+Bomb::Bomb() {
+    name = "Mina";
+    LoadTexture("assets\\bitmaps\\mina.png");
+    Game::monster++;
+}
+GameObjectCommand Bomb::Act(int x, int y, sf::Event event) {
+    return GameObjectCommand{ 0, 0, this };
+}
+bool Bomb::DeadInConflict(GameObject* conflictedObject)
+{
     return false;
 }

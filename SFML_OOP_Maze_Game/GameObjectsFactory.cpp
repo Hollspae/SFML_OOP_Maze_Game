@@ -24,6 +24,8 @@ GameObject* GameObjectsFactory::CreateObjectInstance(char objectType)
         return new TimeFag();
     case 'M':
         return new Monster();
+    case 'b':
+        return new Bomb();
     case ' ': 
         return nullptr;
     default:

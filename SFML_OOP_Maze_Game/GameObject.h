@@ -24,5 +24,6 @@ public:
 	// приоритет отрисовки, влияет на перекрытие объектов на экране
 	virtual int GetDrawingPriority() = 0;
 	virtual ~GameObject() {};
+	virtual int checkMonsterCollision(GameObject* conflictedObject) = 0;
 };
 
