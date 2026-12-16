@@ -14,7 +14,6 @@ public:
 	string GetName() override;
 	void Draw(sf::Vector2f position) override;
 	int GetDrawingPriority() override;
-	int checkMonsterCollision(GameObject* conflictedObject) override;
 };
 
 class Player : public GameObjectBase

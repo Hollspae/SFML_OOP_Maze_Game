@@ -2,5 +2,4 @@
 C:\Users\ksena\source\repos\SFML_OOP_Maze_Game\SFML_OOP_Maze_Game\Game.h(11,14): warning C4091: static : пропускается слева от "Game", когда ни одна переменная не объявлена
   (компиляция исходного файла "GameObjects.cpp")
   
-C:\Users\ksena\source\repos\SFML_OOP_Maze_Game\SFML_OOP_Maze_Game\GameObjects.cpp(179,1): warning C4715: Coin::DeadInConflict: значение возвращается не при всех путях выполнения
   SFML_OOP_Maze_Game.vcxproj -> C:\Users\ksena\Source\Repos\SFML_OOP_Maze_Game\Debug\SFML_OOP_Maze_Game.exe

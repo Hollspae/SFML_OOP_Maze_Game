@@ -18,13 +18,7 @@ int GameObjectBase::GetDrawingPriority()
 	return 1;
 }
 
-int GameObjectBase::checkMonsterCollision(GameObject* conflictedObject) {
-	if (conflictedObject->GetName() == "Monster")
-	{
-		return true;
-	}
-	return false;
-}
+
 static sf::Vector2i findPlayer() {
 	for (int y = 0; y < Game::maze.GetHeight(); ++y)
 		for (int x = 0; x < Game::maze.GetWidth(); ++x)
@@ -39,7 +33,6 @@ void GameObjectBase::LoadTexture(string fileName)
 	texture.loadFromFile(fileName);
 	sprite.setTexture(texture);
 }
-
 
 GameObjectBase::~GameObjectBase()
 {
@@ -143,7 +136,6 @@ Door::Door()
 	Game::doors++;
 }
 
-
 GameObjectCommand Door::Act(int x, int y, sf::Event event)
 {
 	return GameObjectCommand{ 0,0, this };
@@ -169,13 +161,14 @@ GameObjectCommand Coin::Act(int x, int y, sf::Event event)
 
 bool Coin::DeadInConflict(GameObject* conflictedObject)
 {
-	if (conflictedObject->GetName() == "Player")
-	{
+	if (conflictedObject->GetName() == "Player"){
 		Game::score += 100;
 		return true;
 	}
-	checkMonsterCollision(conflictedObject);
-
+	if (conflictedObject->GetName() == "Monster"){
+		return true;
+	}
+	return false;
 }
 
 Diamond::Diamond()
@@ -195,7 +188,9 @@ bool Diamond::DeadInConflict(GameObject* conflictedObject)
 		Game::score += 300;
 		return true;
 	}
-	checkMonsterCollision(conflictedObject);
+	if (conflictedObject->GetName() == "Monster"){
+		return true;
+	}
 	return false;
 }
 
@@ -215,7 +210,9 @@ bool Time::DeadInConflict(GameObject* conflictedObject)
 		Game::timeLeft += 10000;
 		return true;
 	}
-	checkMonsterCollision(conflictedObject);
+	if (conflictedObject->GetName() == "Monster"){
+		return true;
+	}
 	return false;
 }
 
@@ -254,7 +251,6 @@ bool TimeFag::DeadInConflict(GameObject* conflictedObject)
 {
 	if (conflictedObject->GetName() == "Player") {
 		Game::timeLeft -= 7000;
-
 		return true;
 	}
 	return false;
@@ -273,8 +269,7 @@ GameObjectCommand Monster::Act(int x, int y, sf::Event event) {
 		return (obj == nullptr) || (obj->GetName() == "Player") ||
 			(obj->GetName() == "Coin") || (obj->GetName() == "Diamond") ||
 			(obj->GetName() == "Time") || (obj->GetName() == "BonusThief") ||
-			(obj->GetName() == "TimeFag") || (obj->GetName() == "Bomb") ||
-			(obj->GetName() == "Monster");
+			(obj->GetName() == "TimeFag") || (obj->GetName() == "Bomb");
 		};
 
 	int dx = 0, dy = 0;
@@ -304,8 +299,5 @@ GameObjectCommand Bomb::Act(int x, int y, sf::Event event) {
 }
 bool Bomb::DeadInConflict(GameObject* conflictedObject)
 {
-	if (conflictedObject->GetName() == "Player" || conflictedObject->GetName() == "Monster") {
-		return true;
-	}
-	return false;
+	return true;
 }
