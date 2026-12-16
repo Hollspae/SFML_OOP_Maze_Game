@@ -22,6 +22,7 @@ public:
 	static int walls;
 	static int players;
 	static int monster;
+	static int bomb;
 	static int doors;
 	static int coins;
 	static int diamond;
@@ -40,5 +41,7 @@ public:
 	static void PaintScene(); // отрисовывает в окне сцену игры
 	static void TimerTick(); // инициирует процесс анимации в процессе перехода из клетки в клетку объектов
 	
+	static int playerX;
+	static int playerY;
 };
 
