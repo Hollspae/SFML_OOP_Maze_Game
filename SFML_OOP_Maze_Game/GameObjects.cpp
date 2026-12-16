@@ -1,0 +1,167 @@
+#include "GameObjects.h"
+#include "Game.h"
+
+string GameObjectBase::GetName()
+{
+    return name;
+}
+
+void GameObjectBase::Draw(sf::Vector2f position)
+{
+    sprite.setPosition(position);
+    if (window)
+        window->draw(sprite);
+}
+
+int GameObjectBase::GetDrawingPriority()
+{
+    return 1;
+}
+
+
+void GameObjectBase::LoadTexture(string fileName)
+{
+    texture.loadFromFile(fileName);
+    sprite.setTexture(texture);
+}
+
+
+GameObjectBase::~GameObjectBase()
+{
+    if (GetName() == "Player") Game::players--;
+    else if (GetName() == "Wall") Game::walls--;
+    else if (GetName() == "Door") Game::doors--;
+    else if (GetName() == "Coin") Game::coins--;
+    else if (GetName() == "Diamond") Game::diamond--;
+}
+
+Player::Player()
+{
+    name = "Player";
+    LoadTexture("assets\\bitmaps\\player.png");
+    Game::players++;
+}
+
+GameObjectCommand Player::Act(int x, int y, sf::Event event)
+{
+    auto canMove = [](GameObject* obj) {
+        return (obj == nullptr) || (obj->GetName() == "Coin") || (obj->GetName() == "Door" || (obj->GetName() == "Diamond"));
+    };
+
+    if (event.type == sf::Event::KeyPressed)
+    {
+        switch (event.key.code)
+        {
+        case sf::Keyboard::Key::Left:
+            if (x > 0 && canMove(Game::maze.levelMap[y][x-1]))
+            {
+                return GameObjectCommand{ -1,0, this };
+            }
+            break;
+        case sf::Keyboard::Key::Right:
+            if (x < Game::maze.GetWidth() - 1 && canMove(Game::maze.levelMap[y][x + 1]))
+            {
+                return GameObjectCommand{ 1,0, this };
+            }
+            break;
+        case sf::Keyboard::Key::Up:
+            if (y > 0 && canMove(Game::maze.levelMap[y-1][x]))
+            {
+                return GameObjectCommand{ 0,-1, this };
+            }
+            break;
+        case sf::Keyboard::Key::Down:
+            if (y < Game::maze.GetHeight() - 1 && canMove(Game::maze.levelMap[y + 1][x]))
+            {
+                return GameObjectCommand{ 0,1, this };
+            }
+            break;
+        }
+    }
+    return GameObjectCommand {0,0, this};
+}
+
+bool Player::DeadInConflict(GameObject* conflictedObject)
+{
+    return false;
+}
+
+int Player::GetDrawingPriority()
+{
+    return 10;
+}
+
+Wall::Wall()
+{
+    name = "Wall";
+    LoadTexture("assets\\bitmaps\\wall.png");
+    Game::walls++;
+}
+
+GameObjectCommand Wall::Act(int x, int y, sf::Event event)
+{
+    return GameObjectCommand{ 0,0, this};
+}
+
+bool Wall::DeadInConflict(GameObject* conflictedObject)
+{
+    return false;
+}
+
+Door::Door()
+{
+    name = "Door";
+    LoadTexture("assets\\bitmaps\\door.png");
+    Game::doors++;
+}
+
+
+GameObjectCommand Door::Act(int x, int y, sf::Event event)
+{
+    return GameObjectCommand{ 0,0, this};
+}
+
+bool Door::DeadInConflict(GameObject* conflictedObject)
+{
+    Game::isOver = true;
+    return (conflictedObject->GetName() == "Player");
+}
+
+Coin::Coin()
+{
+    name = "Coin";
+    LoadTexture("assets\\bitmaps\\coin.png");
+    Game::coins++;
+}
+
+GameObjectCommand Coin::Act(int x, int y, sf::Event event)
+{
+    return GameObjectCommand{ 0, 0, this};
+}
+
+bool Coin::DeadInConflict(GameObject* conflictedObject)
+{
+    if (conflictedObject->GetName() == "Player")
+    {
+        Game::score += 100;
+    }
+    return true;
+}
+Diamond::Diamond()
+{
+    name = "Diamond";
+    LoadTexture("assets\\bitmaps\\diamond.png");
+    Game::coins++;
+}
+GameObjectCommand Diamond::Act(int x, int y, sf::Event event)
+{
+    return GameObjectCommand{ 0, 0, this };
+}
+
+bool Diamond::DeadInConflict(GameObject* conflictedObject)
+{
+    if (conflictedObject->GetName() == "Player") { 
+        Game::score += 300; return true; 
+    }
+    return false;
+}
